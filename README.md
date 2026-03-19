@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FitCoach AI 🚀
 
-## Getting Started
+[Live Demo: fitcoach-chi.vercel.app](https://fitcoach-chi.vercel.app)
 
-First, run the development server:
+FitCoach AI is a premium, AI-powered workout tracker designed to give you the motivation of a personal trainer with the convenience of a modern web app. Log your workouts, track your progress, and get real-time AI insights to keep you moving.
 
+## ✨ Features
+
+- **Workout logging**: Quick-entry form for activities (Running, Yoga, Cycling, Gym, Swimming, etc.).
+- **Real-time Stats Dashboards**: Track your streak, weekly volume, and total workout minutes instantly.
+- **AI Motivational Nudge**: Personalized encouragement based on your actual performance data (powered by Groq).
+- **Coach AI Chatbot**: A 24/7 fitness expert to answer your health and training questions.
+- **Premium Design**: A stunning dark-mode interface with glassmorphism and smooth Framer Motion animations.
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (Turbopack)
+- **Styling**: Tailwind CSS 4
+- **Database**: Prisma 6 with SQLite (Local) & Turso/LibSQL (Cloud)
+- **AI Architecture**: Groq SDK (LLaMA 3.3 70B Versatile)
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+
+## 🚀 Setup & Installation
+
+### 1. Clone the repo
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd fitcoach
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment Configuration
+Create a `.env` file in the root:
+```env
+# Database
+TURSO_DATABASE_URL="your-turso-url"
+TURSO_AUTH_TOKEN="your-turso-token"
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# AI
+GROQ_API_KEY="your-groq-key"
 
-## Learn More
+# App
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Sync Database
+If using Turso, run:
+```bash
+node scripts/sync-turso.mjs
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 5. Start Development
+```bash
+npx prisma generate
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧠 Design Decisions & Tradeoffs
 
-## Deploy on Vercel
+- **Turso (LibSQL)**: We chose Turso to maintain the simplicity of SQLite while solving the "ephemeral filesystem" problem on serverless hosts like Vercel. This provides free, persistent storage with zero cold starts.
+- **Groq for AI**: We prioritized speed. Groq's LPU performance allows the "AI Nudge" and "Coach AI" to feel instantaneous, making the app feel alive rather than waiting for slow LLM tokens.
+- **Manual Sync Script**: Since Prisma's CLI doesn't natively support Turso's HTTPS protocol for SQLite, we implemented a custom sync script to ensure a smooth developer experience.
+- **Glassmorphism**: The UI uses high-transparency backdrop blurs and subtle radial gradients to create a "premium SaaS" feel that differentiates it from standard trackers.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License
+MIT
