@@ -67,11 +67,17 @@ npx prisma generate
 npm run dev
 ```
 
+## 🖼️ Visuals
+
+![Dashboard Overview](1.png)
+![Workout Logging](2.png)
+![AI Coach Interface](3.png)
+
 ## 🧠 Design Decisions & Tradeoffs
 
 - **Turso (LibSQL)**: Decided to try out Turso & SQlite for the database. I am comfortable with using Supabase as we already have our mini project built using it.
 - **Groq for AI**: I prioritized speed. Groq's LPU performance allows the "AI Nudge" and "Coach AI" to feel instantaneous, making the app feel alive rather than waiting for slow LLM tokens.
-- **Glassmorphism**: The UI uses high-transparency backdrop blurs and subtle radial gradients to create a "premium SaaS" feel that differentiates it from standard trackers.
+- **Hyper-Dark Emerald Theme**: The UI uses a deep slate base with vibrant emerald accents for a premium, high-contrast "SaaS" feel. While cards use subtle glassmorphism, the AI components were designed with solid backgrounds for maximum focus and readability.
 
 ## 📄 License
 
