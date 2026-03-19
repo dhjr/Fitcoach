@@ -48,20 +48,20 @@ export function WorkoutForm({ onSuccess }: WorkoutFormProps) {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="gradient-bg text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-violet-500/20 active:scale-95"
+        className="gradient-bg text-black px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-emerald-500/20 active:scale-95"
       >
         <Plus className="w-5 h-5" />
         Log Workout
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="glass-card w-full max-w-md rounded-3xl p-8 animate-in fade-in zoom-in duration-300">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="solid-card w-full max-w-md rounded-3xl p-8 animate-in fade-in zoom-in duration-300">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold gradient-text">New Workout</h2>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="p-2 hover:bg-white/10 rounded-full transition-colors"
+                className="p-2 hover:bg-slate-800 rounded-full transition-colors text-slate-400"
                 disabled={loading}
               >
                 <X className="w-5 h-5" />
@@ -70,15 +70,15 @@ export function WorkoutForm({ onSuccess }: WorkoutFormProps) {
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/60">Activity Type</label>
+                <label className="text-sm font-medium text-slate-400">Activity Type</label>
                 <select
                   value={formData.activityType}
                   onChange={(e) => setFormData({ ...formData, activityType: e.target.value })}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-violet-500 transition-colors appearance-none"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-emerald-500/50 transition-colors appearance-none"
                   disabled={loading}
                 >
                   {ACTIVITIES.map((act) => (
-                    <option key={act} value={act} className="bg-neutral-900 border-none">
+                    <option key={act} value={act} className="bg-slate-900">
                       {act}
                     </option>
                   ))}
@@ -86,26 +86,26 @@ export function WorkoutForm({ onSuccess }: WorkoutFormProps) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/60">Duration (minutes)</label>
+                <label className="text-sm font-medium text-slate-400">Duration (minutes)</label>
                 <input
                   type="number"
                   required
                   value={formData.duration}
                   onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                   placeholder="e.g. 30"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-violet-500 transition-colors"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-emerald-500/50 transition-colors"
                   disabled={loading}
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/60">Date</label>
+                <label className="text-sm font-medium text-slate-400">Date</label>
                 <input
                   type="date"
                   required
                   value={formData.date}
                   onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-violet-500 transition-colors"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-emerald-500/50 transition-colors scheme-dark"
                   disabled={loading}
                 />
               </div>
@@ -113,7 +113,7 @@ export function WorkoutForm({ onSuccess }: WorkoutFormProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full gradient-bg text-white py-4 rounded-xl font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full gradient-bg text-black py-4 rounded-xl font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-emerald-500/10"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Save Stats'}
               </button>

@@ -14,10 +14,10 @@ interface StatsCardProps {
 
 export function StatsCard({ title, value, icon: Icon, description, color = 'primary' }: StatsCardProps) {
   const colorMap = {
-    primary: 'text-violet-400 bg-violet-400/10',
-    secondary: 'text-pink-400 bg-pink-400/10',
-    accent: 'text-cyan-400 bg-cyan-400/10',
-    success: 'text-emerald-400 bg-emerald-400/10',
+    primary: 'text-emerald-400 bg-emerald-400/10',
+    secondary: 'text-cyan-400 bg-cyan-400/10',
+    accent: 'text-lime-400 bg-lime-400/10',
+    success: 'text-emerald-500 bg-emerald-500/10',
   }
 
   return (
@@ -34,15 +34,15 @@ export function StatsCard({ title, value, icon: Icon, description, color = 'prim
         </div>
       </div>
       <div>
-        <h3 className="text-sm font-medium text-white/60 uppercase tracking-wider">{title}</h3>
-        <p className="text-3xl font-bold mt-1 tracking-tight">{value}</p>
+        <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider">{title}</h3>
+        <p className="text-3xl font-bold mt-1 tracking-tight text-slate-100">{value}</p>
         {description && (
-          <p className="text-xs text-white/40 mt-2 font-medium">{description}</p>
+          <p className="text-xs text-slate-500 mt-2 font-medium">{description}</p>
         )}
       </div>
       
       {/* Subtle hover decoration */}
-      <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-current opacity-[0.03] group-hover:opacity-[0.05] rounded-full transition-all duration-500 blur-2xl" />
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-brand-primary opacity-0 group-hover:opacity-[0.05] rounded-full transition-all duration-500 blur-2xl" />
     </motion.div>
   )
 }

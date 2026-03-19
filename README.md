@@ -24,18 +24,22 @@ FitCoach AI is a premium, AI-powered workout tracker designed to give you the mo
 ## 🚀 Setup & Installation
 
 ### 1. Clone the repo
+
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/dhjr/Fitcoach.git
 cd fitcoach
 ```
 
 ### 2. Install dependencies
+
 ```bash
 npm install
 ```
 
 ### 3. Environment Configuration
+
 Create a `.env` file in the root:
+
 ```env
 # Database
 TURSO_DATABASE_URL="your-turso-url"
@@ -49,12 +53,15 @@ NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
 
 ### 4. Sync Database
+
 If using Turso, run:
+
 ```bash
 node scripts/sync-turso.mjs
 ```
 
 ### 5. Start Development
+
 ```bash
 npx prisma generate
 npm run dev
@@ -62,10 +69,10 @@ npm run dev
 
 ## 🧠 Design Decisions & Tradeoffs
 
-- **Turso (LibSQL)**: We chose Turso to maintain the simplicity of SQLite while solving the "ephemeral filesystem" problem on serverless hosts like Vercel. This provides free, persistent storage with zero cold starts.
-- **Groq for AI**: We prioritized speed. Groq's LPU performance allows the "AI Nudge" and "Coach AI" to feel instantaneous, making the app feel alive rather than waiting for slow LLM tokens.
-- **Manual Sync Script**: Since Prisma's CLI doesn't natively support Turso's HTTPS protocol for SQLite, we implemented a custom sync script to ensure a smooth developer experience.
+- **Turso (LibSQL)**: Decided to try out Turso & SQlite for the database. I am comfortable with using Supabase as we already have our mini project built using it.
+- **Groq for AI**: I prioritized speed. Groq's LPU performance allows the "AI Nudge" and "Coach AI" to feel instantaneous, making the app feel alive rather than waiting for slow LLM tokens.
 - **Glassmorphism**: The UI uses high-transparency backdrop blurs and subtle radial gradients to create a "premium SaaS" feel that differentiates it from standard trackers.
 
 ## 📄 License
+
 MIT
