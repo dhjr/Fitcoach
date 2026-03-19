@@ -1,6 +1,8 @@
 import { PrismaClient } from '@prisma/client'
 import { createClient } from '@libsql/client'
-import { PrismaLibSQL } from '@prisma/adapter-libsql'
+import * as adapterLibsql from '@prisma/adapter-libsql'
+
+const { PrismaLibSQL } = adapterLibsql as any
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
