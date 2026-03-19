@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { model } from '@/lib/gemini'
+import { groq } from '@/lib/groq'
 
 export async function POST() {
   try {
@@ -15,38 +15,36 @@ export async function POST() {
       })
     }
 
+    // Get stats from the DB directly instead of a self-fetch for efficiency/stability
     // Prepare context
-    const statsResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/stats`)
-    const stats = await statsResponse.json()
+    const totalMinutes = workouts.reduce((sum, w) => sum + w.duration, 0)
+    const activeDays = new Set(workouts.map(w => new Date(w.date).toDateString())).size
 
-    // Get coach tone from body if available (added feature)
-    // Actually, I'll just use a default high-energy tone for now.
-    
     const prompt = `
       You are FitCoach AI, a world-class motivational fitness coach. 
       Your goal is to provide a short, punchy, and highly personalized motivational message based on the user's workout data.
       
       User Stats:
-      - Current Streak: ${stats.streak} days
-      - Workouts this Week: ${stats.workoutsThisWeek}
-      - Most Frequent Activity: ${stats.mostFrequentActivity}
-      - Total Workout Minutes: ${stats.totalMinutes}
+      - Total active days: ${activeDays}
+      - Total Workout Minutes: ${totalMinutes}
       
       Recent Workout History (Last 5):
       ${workouts.slice(0, 5).map((w: any) => `- ${w.activityType} on ${new Date(w.date).toDateString()} (${w.duration} mins)`).join('\n')}
       
       Requirements:
-      1. Reference specific numbers from their stats (streak, total mins, etc.).
-      2. Mention their most frequent activity or a recent one.
+      1. Reference specific numbers from their stats.
+      2. Mention a recent activity.
       3. Keep it under 3 sentences.
       4. Be encouraging but not generic.
-      
-      Example: "You've hit a ${stats.streak}-day streak! Your dedication to ${stats.mostFrequentActivity} is paying off. Let's keep that momentum going tomorrow!"
     `
 
-    const result = await model.generateContent(prompt)
-    const response = await result.response
-    const text = response.text()
+    const completion = await groq.chat.completions.create({
+      messages: [{ role: 'user', content: prompt }],
+      model: 'llama-3.3-70b-versatile',
+      max_tokens: 150,
+    })
+
+    const text = completion.choices[0]?.message?.content || "Keep up the great work! You're making progress every single day."
 
     return NextResponse.json({ message: text })
   } catch (error) {

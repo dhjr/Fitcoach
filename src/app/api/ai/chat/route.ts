@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { model } from '@/lib/gemini'
+import { groq } from '@/lib/groq'
 
 export async function POST(request: Request) {
   try {
@@ -10,7 +10,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 })
     }
 
-    // Save user message to DB (Optional bonus)
+    // Save user message to DB
     await prisma.chatMessage.create({
       data: {
         role: 'user',
@@ -18,20 +18,23 @@ export async function POST(request: Request) {
       },
     })
 
-    // Prepare history for Gemini
-    const chat = model.startChat({
-      history: history.map((msg: any) => ({
-        role: msg.role === 'user' ? 'user' : 'model',
-        parts: [{ text: msg.content }],
+    // Prepare history for Groq (OpenAI format)
+    const messages = [
+      { role: 'system', content: 'You are Coach AI, a professional fitness and health assistant. Provide encouraging, expert advice.' },
+      ...history.map((msg: any) => ({
+        role: msg.role === 'user' ? 'user' : 'assistant',
+        content: msg.content,
       })),
-      generationConfig: {
-        maxOutputTokens: 500,
-      },
+      { role: 'user', content: message }
+    ]
+
+    const completion = await groq.chat.completions.create({
+      messages: messages as any,
+      model: 'llama-3.3-70b-versatile',
+      max_tokens: 500,
     })
 
-    const result = await chat.sendMessage(message)
-    const response = await result.response
-    const text = response.text()
+    const text = completion.choices[0]?.message?.content || "I'm having trouble responding right now. Let's try again in a moment!"
 
     // Save assistant message to DB
     await prisma.chatMessage.create({
